@@ -105,7 +105,7 @@ jobs:
           test -s output/jdk25/release
           test -s output/jdk25/lib/server/libjvm.prx
           test -s output/jdk25/lib/orbis-modules.list
-          sha256sum -c dist/SHA256SUMS
+          (cd dist && sha256sum -c SHA256SUMS)
           tar -tJf dist/jre25-orbis-x86_64.tar.xz | grep -F 'jdk25/lib/server/libjvm.prx'
           tar -tJf dist/jre25-orbis-x86_64.tar.xz | grep -F 'jdk25/build-provenance.json'
 
