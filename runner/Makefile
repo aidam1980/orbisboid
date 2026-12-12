@@ -4,14 +4,16 @@ CC := clang
 LD := ld.lld
 JNI_MD_INCLUDE ?= $(JNI_INCLUDE)
 EXTRA_CFLAGS ?=
+CLANG_RESOURCE ?= $(shell $(CC) -print-resource-dir)/include
 TARGET := x86_64-pc-freebsd12-elf
 BUILD := build
 ELF := $(BUILD)/orbisboid-java-runner.elf
 EBOOT := $(BUILD)/eboot.bin
 JAR := build/orbisboid-smoke.jar
 
-CFLAGS := --target=$(TARGET) -fPIC -funwind-tables -isysroot $(TOOLCHAIN) \
-  -isystem $(TOOLCHAIN)/include -isystem $(JNI_INCLUDE) -isystem $(JNI_MD_INCLUDE) -Wall -Wextra -Werror $(EXTRA_CFLAGS) -c
+CFLAGS := --target=$(TARGET) -fPIC -funwind-tables -nostdinc -isysroot $(TOOLCHAIN) \
+  -isystem $(TOOLCHAIN)/include -isystem $(CLANG_RESOURCE) -isystem $(JNI_INCLUDE) \
+  -isystem $(JNI_MD_INCLUDE) -Wall -Wextra -Werror $(EXTRA_CFLAGS) -c
 LDFLAGS := -m elf_x86_64 -pie --script $(TOOLCHAIN)/link.x --eh-frame-hdr \
   -L$(TOOLCHAIN)/lib -lc -lkernel $(TOOLCHAIN)/lib/crt1.o
 
