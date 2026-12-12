@@ -28,7 +28,7 @@ jobs:
           java-version: '25.0.2+10.0.LTS'
       - name: Build Java smoke class and PS4 ELF
         env:
-          OO_PS4_TOOLCHAIN: ${{ runner.temp }}/orbis-sdk/PS4Toolchain
+          OO_PS4_TOOLCHAIN: ${{ runner.temp }}/orbis-sdk/OpenOrbis/PS4Toolchain
         run: |
           export PATH="$OO_PS4_TOOLCHAIN/bin/linux:$PATH"
           make -C runner -j1 TOOLCHAIN="$OO_PS4_TOOLCHAIN" \
@@ -40,7 +40,7 @@ jobs:
           readelf -h runner/build/orbisboid-java-runner.elf
       - name: Build isolated PS4 PKG
         env:
-          OO_PS4_TOOLCHAIN: ${{ runner.temp }}/orbis-sdk/PS4Toolchain
+          OO_PS4_TOOLCHAIN: ${{ runner.temp }}/orbis-sdk/OpenOrbis/PS4Toolchain
         run: |
           export PATH="$OO_PS4_TOOLCHAIN/bin/linux:$PATH"
           make -C runner/package -j1 TOOLCHAIN="$OO_PS4_TOOLCHAIN"
